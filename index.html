@@ -1,0 +1,98 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><title>The Legend of Luca · La llave del Árbol Papá</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}
+body{margin:0;background:#172c29;color:#fff4cd;text-align:center;font:16px Georgia}
+.entry{background:#080a12}
+canvas{width:100vw;height:100dvh;display:block}
+header,button,footer{position:fixed;background:#182d29ed;border:1px solid #ddb66c;box-shadow:0 4px 12px #100d0a55;color:inherit;border-radius:24px}
+header,footer{left:50%;transform:translateX(-50%);padding:10px 22px;width:max-content;max-width:78%}
+header{top:12px} b{display:block;color:#ffd57b;letter-spacing:2px;font-size:12px;margin-bottom:5px;text-transform:uppercase}
+footer{bottom:18px;font:14px system-ui}
+button{cursor:pointer;width:48px;height:48px;font:22px Georgia}
+button:active{background:#906333}
+#reset{right:8px;top:12px}
+nav{position:fixed;bottom:16px;left:14px;display:grid;grid-template-columns:repeat(3,48px)}
+nav button{position:static}
+#action{bottom:30px;right:24px;width:94px;height:74px;background:#ffcf72;color:#402613;font:bold 17px Georgia;border:3px double #774821}
+@media(max-width:700px),(pointer:coarse){footer{display:none}header{max-width:70%;font-size:14px;padding:7px 12px}nav{bottom:6px;left:6px}}
+header{background:linear-gradient(90deg,transparent,#12191299,transparent);border:0;box-shadow:none;text-shadow:0 2px 4px #000,0 1px 2px #000;padding:12px 35px}
+@media(pointer:fine) and (min-width:701px){nav{display:none}footer{background:transparent;border:none;box-shadow:none;text-shadow:0 1px 4px black;font-size:12px}#action{border-radius:50%;width:82px;height:82px}}
+#speaker{display:none}
+.talk #place{display:none}
+.talk #speaker{display:block}
+.talk header{background:#111c1ae6;border:1px solid #ae924e;border-radius:15px;top:auto;bottom:80px;max-width:58%;font-size:18px}
+#center{right:8px;top:68px;font-size:26px}
+@media(max-width:700px),(pointer:coarse){.talk header{bottom:auto;top:12px;padding:9px 15px;font-size:15px;max-width:66%}}
+#turn{position:fixed;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at center,#26493e,#0b191a);padding:24px}
+#turn h2{margin:24px 0 0}
+#turn p{max-width:28ch;line-height:1.5;color:#dfdfbf}
+#turn button{position:static;width:auto;padding:0 24px;font-size:17px}
+#turn svg{width:110px;stroke:#f4cc80;fill:none;stroke-width:3}
+[hidden]{display:none!important}
+#trail{position:fixed;bottom:18px;left:20px;width:110px;filter:drop-shadow(0 3px 5px #121711a8);pointer-events:none}
+#arrival{pointer-events:none;position:fixed;inset:0;display:grid;place-content:end center;padding-bottom:14vh;text-shadow:0 2px 6px #101708;font-size:clamp(27px,4vw,54px);font-variant:small-caps;letter-spacing:3px;background:linear-gradient(transparent 65%,#0c1e2099)}
+#arrival small{font:12px Georgia;letter-spacing:5px;margin-bottom:10px;color:#ffe39e}
+.entry header,.entry footer,.entry nav,.entry #trail,.entry #center,.reveal header,.reveal footer,.reveal #center,.reveal #trail,.talk #trail,.talk footer{visibility:hidden}
+@media(pointer:coarse),(max-width:700px){
+ #trail{left:max(10px,env(safe-area-inset-left));top:6px;width:min(18vh,85px);bottom:auto}
+ nav{left:max(10px,env(safe-area-inset-left));bottom:max(6px,env(safe-area-inset-bottom))}
+ #action{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:80px;height:64px;font-size:15px}
+ #center,#reset{right:max(8px,env(safe-area-inset-right));width:41px;height:41px}
+ #center{top:58px}
+ header,.talk header{padding:6px 12px;top:4px;font-size:14px;max-width:62%}
+}
+#styleLamp{top:124px;right:max(8px,env(safe-area-inset-right));width:43px;height:43px;padding:5px;color:#ffd176}
+#styleLamp.blue{color:#87deff;border-color:currentColor;background:#103957}
+#styleLamp.ornament{color:#baf3ef;border-color:currentColor}
+@media(max-height:500px){#styleLamp{top:105px}}
+#music{left:max(10px,env(safe-area-inset-left));top:12px;width:42px;height:42px;color:#ffdc85;font-size:24px}
+#music[aria-pressed=false]{text-decoration:line-through;color:#a6a396}
+@media(pointer:coarse),(max-width:700px){#music{top:calc(12px + min(18vh,85px));width:36px;height:36px}}
+#jump,#fish{display:none}
+@media(pointer:coarse),(max-width:700px){
+ #fish{display:block;right:22px;bottom:93px;width:71px;height:50px;font:bold 15px Georgia;background:#164c51}
+ #jump{display:block;right:max(107px,calc(env(safe-area-inset-right) + 95px));bottom:max(20px,env(safe-area-inset-bottom));width:68px;height:54px;font:bold 15px Georgia;border-color:#ffe298}
+}
+
+body:has(#cookbook[open]) :is(header,footer,nav,body>button){visibility:hidden}
+#action{min-width:max-content;padding:0 9px}
+#recipes button:focus-visible,#leaveKitchen:focus-visible{outline:3px solid #f8fbe5;outline-offset:1px}
+#cookbook{margin:auto 5vw auto auto;width:min(390px,65vw);color:#fff2c7;background:#142b25f5;border:2px solid #c99854;border-radius:22px;padding:15px;box-shadow:0 10px 50px #13070099}
+#cookbook::backdrop{background:#120a0226}
+#cookbook h2{margin:0 0 8px;font-size:21px}
+#cookbook button{position:static;width:100%;height:auto;font-size:16px;padding:8px 12px;margin:3px 0;border-radius:12px}
+#recipes button{text-align:left;background:#ffdb91;color:#482704}
+#recipes button:disabled{color:#dbd5bc;background:#33473c;border-color:#70654c;cursor:default}
+#recipes span{display:block;font:13px system-ui;margin-top:4px}
+#cookbook small{display:block;margin:6px 0}
+@media(max-height:360px){#cookbook{padding:6px}#cookbook button{padding:5px;margin:1px}}
+</style>
+<canvas></canvas><header><b id="speaker"></b><b id="place"></b><span id="hint"></span></header>
+<button id="styleLamp" hidden aria-label="Cambiar lámpara"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 7C10 -1 22 -1 19 7M5 14Q16 -1 27 14ZM7 15Q7 25 16 30Q25 25 25 15Z"/><path d="M16 16L19 20L16 25L13 20Z" fill="currentColor"/></svg></button>
+<button id="music" aria-label="Música" aria-pressed="true" title="Silenciar música">♫</button>
+<button id="reset"  aria-label="Reiniciar">↻</button>
+<button hidden id="center" aria-label="Centrar cámara" title="Centrar cámara (C)">◎</button><nav><i></i><button data-dir="up">▲</button><i></i><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></nav>
+<footer>Flechas para caminar · WASD para mirar · Shift para correr · Espacio para saltar · Enter para actuar · P para pescar · C para centrar</footer>
+<dialog id="cookbook" aria-labelledby="kitchenTitle"><h2 id="kitchenTitle">Cocina de Luca</h2><div id="recipes"></div><small>Busca hongos y zanahorias entre el porche y el río.</small><button id="leaveKitchen">Cerrar</button></dialog>
+<button id="fish" hidden>Pescar</button>
+<button id="jump" hidden>Saltar</button>
+<button id="action">Usar</button>
+<section id="turn" hidden>
+ <svg viewBox="0 0 110 86"><rect x="10" y="25" width="90" height="50" rx="9"/><path d="M91 43v14M21 16Q50 -6 83 14l-11 3m11-3-5-12"/></svg>
+ <h2>Gira tu teléfono</h2><p>La aventura se juega en horizontal. Si hace falta, desactiva el bloqueo de giro.</p>
+ <button id="lock">Jugar en horizontal</button>
+</section>
+<div id="arrival" hidden><small>EL BOSQUE DE LUCA</small>Pueblito de hadas</div>
+<svg id="trail" hidden viewBox="0 0 116 116" aria-label="Mapa del pueblo">
+ <circle cx="58" cy="58" r="55" fill="#142b27cb" stroke="#d2ad65" stroke-width="2"/>
+ <path d="M8 76Q38 68 58 76T108 76" stroke="#4c9197" stroke-width="8" fill="none"/>
+ <path d="M58 103V19M31 32L58 49L85 37M31 60L58 49" stroke="#c89d59" stroke-width="6" stroke-linecap="round" fill="none"/>
+ <circle cx="58" cy="49" r="14" fill="#c89d59"/>
+ <path d="M51 71h14v12H51Z" fill="#b7864e" stroke="#ffd990"/>
+ <g fill="#eabe7b" stroke="#593914"><path id="hut" d="M23 32l8-7 8 7h-2v7H25v-7Z"/><use href="#hut" x="54" y="5"/><use href="#hut" y="28"/><use href="#hut" x="27" y="69"/></g>
+ <path d="M58 6L46 21h9v5h6v-5h9Z" fill="#beec83" stroke="#304524"/>
+ <path id="pin" d="M0 -8L6 6L0 3L-6 6Z" fill="#c64b2a" stroke="#fff5cb" stroke-width="1.6"/>
+</svg>
+<script src="./pc.js"></script><script src="./game.js"></script></html>
